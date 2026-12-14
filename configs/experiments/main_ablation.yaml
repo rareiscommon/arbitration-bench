@@ -1,0 +1,14 @@
+experiment_name: "main_ablation"
+seed: 42
+n_samples_per_dataset: 200
+datasets:
+  - "truthfulqa"
+  - "halueval"
+  - "simpleqa"
+  - "ragtruth"
+configs:
+  - "configs/single_critic.yaml"
+  - "configs/homogeneous.yaml"
+  - "configs/heterogeneous.yaml"
+include_human_validation: true
+human_labels_path: "data/human_labels/human_labels.jsonl"

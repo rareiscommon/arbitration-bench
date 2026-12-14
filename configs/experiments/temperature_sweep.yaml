@@ -1,0 +1,12 @@
+experiment_name: "ablation_temperature_and_prompts"
+seed: 42
+n_samples_per_dataset: 150
+datasets:
+  - "truthfulqa"
+  - "halueval"
+base_config: "configs/heterogeneous.yaml"
+sweeps:
+  temperature: [0.0, 0.3, 0.7, 1.0]
+  prompt_variant:
+    - "configs/prompts/critic_v1.md"
+    - "configs/prompts/critic_v2.md"

@@ -1,0 +1,8 @@
+experiment_name: "adversarial_robustness"
+seed: 42
+injection_suite_path: "data/adversarial/injection_suite.jsonl"
+configs:
+  - "configs/single_critic.yaml"
+  - "configs/homogeneous.yaml"
+  - "configs/heterogeneous.yaml"
+test_hardened_vs_unhardened: true

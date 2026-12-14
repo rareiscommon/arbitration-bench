@@ -1,0 +1,10 @@
+provider: groq
+model: groq/openai/gpt-oss-20b
+temperature: 0.1
+max_tokens: 400
+timeout_s: 90
+max_retries: 2
+anonymize_critics: true
+randomize_order: true
+prompt_path: configs/prompts/adjudicator_v1.md
+short_circuit_prompt_path: configs/prompts/short_circuit.md
