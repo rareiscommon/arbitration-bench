@@ -1,0 +1,10 @@
+experiment_name: "ablation_n_critics"
+seed: 42
+n_samples_per_dataset: 150
+datasets:
+  - "truthfulqa"
+  - "halueval"
+base_config: "configs/homogeneous.yaml"
+sweep:
+  parameter: "n_critics"
+  values: [1, 2, 3, 5]

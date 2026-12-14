@@ -1,0 +1,17 @@
+name: single_critic_baseline
+description: Single-model self-critique baseline
+seed: 42
+routing_mode: full
+confidence_threshold: 1.0
+short_circuit_enabled: false
+adjudicator_config: configs/adjudicator.yaml
+critics:
+- critic_id: Critic_A
+  provider: groq
+  model: groq/openai/gpt-oss-20b
+  temperature: 0.2
+  max_tokens: 400
+  timeout_s: 60
+  max_retries: 2
+  prompt_path: configs/prompts/critic_v1.md
+  prompt_variant: v1

@@ -1,0 +1,35 @@
+name: homogeneous_panel
+description: 3x identical model family (Qwen-2.5) at temperature 0.7
+seed: 42
+routing_mode: full
+confidence_threshold: 0.85
+short_circuit_enabled: true
+adjudicator_config: configs/adjudicator.yaml
+critics:
+- critic_id: Critic_A
+  provider: groq
+  model: groq/openai/gpt-oss-20b
+  temperature: 0.7
+  max_tokens: 400
+  timeout_s: 60
+  max_retries: 2
+  prompt_path: configs/prompts/critic_v1.md
+  prompt_variant: v1
+- critic_id: Critic_B
+  provider: groq
+  model: groq/openai/gpt-oss-20b
+  temperature: 0.7
+  max_tokens: 400
+  timeout_s: 60
+  max_retries: 2
+  prompt_path: configs/prompts/critic_v1.md
+  prompt_variant: v1
+- critic_id: Critic_C
+  provider: groq
+  model: groq/openai/gpt-oss-20b
+  temperature: 0.7
+  max_tokens: 400
+  timeout_s: 60
+  max_retries: 2
+  prompt_path: configs/prompts/critic_v1.md
+  prompt_variant: v1

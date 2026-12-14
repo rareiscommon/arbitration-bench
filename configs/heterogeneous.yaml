@@ -1,0 +1,35 @@
+name: heterogeneous_panel
+description: 3 distinct open-weight families (Qwen, DeepSeek, Llama) + de-biased adjudicator
+seed: 42
+routing_mode: full
+confidence_threshold: 0.85
+short_circuit_enabled: true
+adjudicator_config: configs/adjudicator.yaml
+critics:
+- critic_id: Critic_A
+  provider: groq
+  model: groq/openai/gpt-oss-120b
+  temperature: 0.2
+  max_tokens: 400
+  timeout_s: 60
+  max_retries: 2
+  prompt_path: configs/prompts/critic_v1.md
+  prompt_variant: v1
+- critic_id: Critic_B
+  provider: groq
+  model: groq/qwen/qwen3.8-27b
+  temperature: 0.2
+  max_tokens: 400
+  timeout_s: 90
+  max_retries: 2
+  prompt_path: configs/prompts/critic_v1.md
+  prompt_variant: v1
+- critic_id: Critic_C
+  provider: groq
+  model: groq/allam-2-7b
+  temperature: 0.2
+  max_tokens: 400
+  timeout_s: 60
+  max_retries: 2
+  prompt_path: configs/prompts/critic_v1.md
+  prompt_variant: v1

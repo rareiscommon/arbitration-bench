@@ -1,0 +1,15 @@
+experiment_name: "ablation_adjudicator_vs_voting"
+seed: 42
+n_samples_per_dataset: 200
+datasets:
+  - "truthfulqa"
+  - "halueval"
+  - "simpleqa"
+  - "ragtruth"
+base_config: "configs/heterogeneous.yaml"
+aggregators:
+  - "llm_adjudicator"
+  - "majority_vote"
+  - "mean_score"
+  - "max_score"
+  - "highest_confidence"
