@@ -1,0 +1,32 @@
+{
+  "1. Title & Abstract": [
+    "results/metrics/main_ablation_metrics.csv"
+  ],
+  "4. Experimental Setup": [
+    "results/manifest.json"
+  ],
+  "5. Main Results": [
+    "results/metrics/main_ablation_summary.md"
+  ],
+  "6. Human Validation": [],
+  "7. Bias Analysis": [
+    "results/bias/bias-d45afbd7.md"
+  ],
+  "8. Calibration Analysis": [
+    "results/figures/calibration_curve.png"
+  ],
+  "9. Extended Ablations": [],
+  "10. Error Analysis": [],
+  "11. Adversarial Robustness": [
+    "results/adversarial/adv-3b6e0b59.md"
+  ],
+  "12. Cost-Accuracy Trade-off": [
+    "results/figures/cost_vs_accuracy_pareto.png"
+  ],
+  "16. Appendix": [
+    "configs/prompts/adjudicator_v1.md",
+    "configs/prompts/critic_v1.md",
+    "configs/prompts/critic_v2.md",
+    "configs/prompts/short_circuit.md"
+  ]
+}
