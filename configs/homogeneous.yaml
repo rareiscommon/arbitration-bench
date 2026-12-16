@@ -8,7 +8,7 @@ adjudicator_config: configs/adjudicator.yaml
 critics:
 - critic_id: Critic_A
   provider: groq
-  model: groq/openai/gpt-oss-20b
+  model: groq/qwen/qwen3.8-27b
   temperature: 0.7
   max_tokens: 400
   timeout_s: 60
@@ -17,7 +17,7 @@ critics:
   prompt_variant: v1
 - critic_id: Critic_B
   provider: groq
-  model: groq/openai/gpt-oss-20b
+  model: groq/qwen/qwen3.8-27b
   temperature: 0.7
   max_tokens: 400
   timeout_s: 60
@@ -26,7 +26,7 @@ critics:
   prompt_variant: v1
 - critic_id: Critic_C
   provider: groq
-  model: groq/openai/gpt-oss-20b
+  model: groq/qwen/qwen3.8-27b
   temperature: 0.7
   max_tokens: 400
   timeout_s: 60

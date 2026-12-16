@@ -151,7 +151,7 @@ async def _run_experiment(
                     await asyncio.sleep(_sleep)
 
             preds = [bool(v["is_hallucinated_or_flawed"]) for v in stored_verdicts]
-            confs = [float(v["calibrated_confidence"]) for v in stored_verdicts]
+            confs = [float(v["calibrated_confidence"]) if p else 1.0 - float(v["calibrated_confidence"]) for p, v in zip(preds, stored_verdicts)]
             scores = [10.0 - float(v["overall_score"]) for v in stored_verdicts]
             bm = binary_metrics(preds, gt_labels, scores=scores)
             overrules = overrule_rate_per_critic(stored_verdicts)
