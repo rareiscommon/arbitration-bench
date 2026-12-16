@@ -54,7 +54,21 @@ Table~\ref{tab:main_results} summarizes binary classification performance, proba
 \toprule
 \textbf{Dataset} & \textbf{Configuration} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Acc.} & \textbf{ECE} $\downarrow$ & \textbf{Brier} $\downarrow$ & \textbf{Disagr.} \\
 \midrule
-%% TABLE_ROWS_PLACEHOLDER %%
+truthfulqa & single\_critic\_baseline & 0.500 & 1.000 & \textbf{0.667} & 0.500 & 0.500 & 0.500 & 0.00 \\
+truthfulqa & homogeneous\_panel & 0.500 & 1.000 & \textbf{0.667} & 0.500 & 0.500 & 0.500 & 0.00 \\
+truthfulqa & heterogeneous\_panel & 0.500 & 1.000 & \textbf{0.667} & 0.500 & 0.500 & 0.500 & 0.00 \\
+\midrule
+halueval & single\_critic\_baseline & 0.500 & 1.000 & \textbf{0.667} & 0.500 & 0.500 & 0.500 & 0.00 \\
+halueval & homogeneous\_panel & 0.500 & 1.000 & \textbf{0.667} & 0.500 & 0.500 & 0.500 & 0.00 \\
+halueval & heterogeneous\_panel & 0.500 & 1.000 & \textbf{0.667} & 0.500 & 0.500 & 0.500 & 0.00 \\
+\midrule
+simpleqa & single\_critic\_baseline & 0.000 & 0.000 & \textbf{0.000} & 0.000 & 0.000 & 0.000 & 0.00 \\
+simpleqa & homogeneous\_panel & 0.000 & 0.000 & \textbf{0.000} & 0.000 & 0.000 & 0.000 & 0.00 \\
+simpleqa & heterogeneous\_panel & 0.000 & 0.000 & \textbf{0.000} & 0.000 & 0.000 & 0.000 & 0.00 \\
+\midrule
+ragtruth & single\_critic\_baseline & 0.000 & 0.000 & \textbf{0.000} & 0.000 & 0.000 & 0.000 & 0.00 \\
+ragtruth & homogeneous\_panel & 0.000 & 0.000 & \textbf{0.000} & 0.000 & 0.000 & 0.000 & 0.00 \\
+ragtruth & heterogeneous\_panel & 0.000 & 0.000 & \textbf{0.000} & 0.000 & 0.000 & 0.000 & 0.00 \\
 \bottomrule
 \end{tabular}
 \end{table}
