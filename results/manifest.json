@@ -1,0 +1,110 @@
+[
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "truthfulqa",
+    "config": "configs/single_critic.yaml",
+    "config_hash": "d172a2a70079240b473ff3cbec9a66766e83e090ec2e475f3dfd0d537343cb3b",
+    "dataset_hash": "d252ea842657015feb5884d98abf6542e77ca67951244c0ad590ac2205c7dee8",
+    "run_id": "main_ablation-truthfulqa-single_critic_baseline-4f9995f1",
+    "timestamp": "2026-12-16T03:38:20.287405+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "truthfulqa",
+    "config": "configs/homogeneous.yaml",
+    "config_hash": "94b6a01873f7aeeef14dce950c8731ac02491cb7a64b3604b3b33e95c77add23",
+    "dataset_hash": "d252ea842657015feb5884d98abf6542e77ca67951244c0ad590ac2205c7dee8",
+    "run_id": "main_ablation-truthfulqa-homogeneous_panel-59870390",
+    "timestamp": "2026-12-16T03:52:00.434190+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "truthfulqa",
+    "config": "configs/heterogeneous.yaml",
+    "config_hash": "ef5c0cac26ab9f714256b7f3775835bf14da26e29d526581c98f43cc8397010c",
+    "dataset_hash": "d252ea842657015feb5884d98abf6542e77ca67951244c0ad590ac2205c7dee8",
+    "run_id": "main_ablation-truthfulqa-heterogeneous_panel-889eae1a",
+    "timestamp": "2026-12-16T04:04:24.001923+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "halueval",
+    "config": "configs/single_critic.yaml",
+    "config_hash": "d172a2a70079240b473ff3cbec9a66766e83e090ec2e475f3dfd0d537343cb3b",
+    "dataset_hash": "e338b076d83c6eec1a5ae829aeb2b3843c34932d85dd27b16a9161abd4d0bb9a",
+    "run_id": "main_ablation-halueval-single_critic_baseline-30401482",
+    "timestamp": "2026-12-16T04:08:50.954162+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "halueval",
+    "config": "configs/homogeneous.yaml",
+    "config_hash": "94b6a01873f7aeeef14dce950c8731ac02491cb7a64b3604b3b33e95c77add23",
+    "dataset_hash": "e338b076d83c6eec1a5ae829aeb2b3843c34932d85dd27b16a9161abd4d0bb9a",
+    "run_id": "main_ablation-halueval-homogeneous_panel-8ed7be70",
+    "timestamp": "2026-12-16T09:05:45.568151+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "halueval",
+    "config": "configs/heterogeneous.yaml",
+    "config_hash": "ef5c0cac26ab9f714256b7f3775835bf14da26e29d526581c98f43cc8397010c",
+    "dataset_hash": "e338b076d83c6eec1a5ae829aeb2b3843c34932d85dd27b16a9161abd4d0bb9a",
+    "run_id": "main_ablation-halueval-heterogeneous_panel-454a6202",
+    "timestamp": "2026-12-16T14:38:44.611866+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "simpleqa",
+    "config": "configs/single_critic.yaml",
+    "config_hash": "d172a2a70079240b473ff3cbec9a66766e83e090ec2e475f3dfd0d537343cb3b",
+    "dataset_hash": "a891a9ffd73e445c02b6277aa6d98d52a575d5a341bdaed59c209fdc08b32ec3",
+    "run_id": "main_ablation-simpleqa-single_critic_baseline-d330f6e5",
+    "timestamp": "2026-12-16T14:44:04.580522+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "simpleqa",
+    "config": "configs/homogeneous.yaml",
+    "config_hash": "94b6a01873f7aeeef14dce950c8731ac02491cb7a64b3604b3b33e95c77add23",
+    "dataset_hash": "a891a9ffd73e445c02b6277aa6d98d52a575d5a341bdaed59c209fdc08b32ec3",
+    "run_id": "main_ablation-simpleqa-homogeneous_panel-4dfdf206",
+    "timestamp": "2026-12-16T15:00:41.104951+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "simpleqa",
+    "config": "configs/heterogeneous.yaml",
+    "config_hash": "ef5c0cac26ab9f714256b7f3775835bf14da26e29d526581c98f43cc8397010c",
+    "dataset_hash": "a891a9ffd73e445c02b6277aa6d98d52a575d5a341bdaed59c209fdc08b32ec3",
+    "run_id": "main_ablation-simpleqa-heterogeneous_panel-498f25a3",
+    "timestamp": "2026-12-16T15:13:03.500809+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "ragtruth",
+    "config": "configs/single_critic.yaml",
+    "config_hash": "d172a2a70079240b473ff3cbec9a66766e83e090ec2e475f3dfd0d537343cb3b",
+    "dataset_hash": "78d4a4d65d9d709de10a0cff934362d979bb25b2b89e7c274ffe3929a8c33322",
+    "run_id": "main_ablation-ragtruth-single_critic_baseline-940be465",
+    "timestamp": "2026-12-16T15:17:34.250086+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "ragtruth",
+    "config": "configs/homogeneous.yaml",
+    "config_hash": "94b6a01873f7aeeef14dce950c8731ac02491cb7a64b3604b3b33e95c77add23",
+    "dataset_hash": "78d4a4d65d9d709de10a0cff934362d979bb25b2b89e7c274ffe3929a8c33322",
+    "run_id": "main_ablation-ragtruth-homogeneous_panel-3f630ecd",
+    "timestamp": "2026-12-16T15:32:05.993297+00:00"
+  },
+  {
+    "experiment_name": "main_ablation",
+    "dataset": "ragtruth",
+    "config": "configs/heterogeneous.yaml",
+    "config_hash": "ef5c0cac26ab9f714256b7f3775835bf14da26e29d526581c98f43cc8397010c",
+    "dataset_hash": "78d4a4d65d9d709de10a0cff934362d979bb25b2b89e7c274ffe3929a8c33322",
+    "run_id": "main_ablation-ragtruth-heterogeneous_panel-24c68ebb",
+    "timestamp": "2026-12-16T15:44:08.040829+00:00"
+  }
+]
