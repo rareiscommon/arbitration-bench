@@ -1,0 +1,14 @@
+{
+  "run_id": "bias-6db32402",
+  "config": "configs/heterogeneous.yaml",
+  "n_samples": 5,
+  "position_bias": {
+    "flip_rate": 0.0,
+    "mean_abs_score_delta": 0.0
+  },
+  "verbosity_bias": {
+    "spearman_rho": 0.0,
+    "p_value": 1.0,
+    "n": 5
+  }
+}
