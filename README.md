@@ -4,7 +4,7 @@
 
 [![Release](https://shields.io)](https://github.com/rareiscommon/arbitration-bench/releases)
 [![License: MIT](https://shields.io)](LICENSE)
-[![Python 3.12](https://shields.io)](pyproject.toml)
+[![Python](https://shields.io)](pyproject.toml)
 
 Arbitration Bench is a reproducible evaluation framework and LangGraph-orchestrated arbitration engine that replaces unconditional single-judge scoring with parallel multi-critic evaluation, deterministic disagreement detection, blind order-randomized adjudication, and polarity-aligned probability calibration.
 
