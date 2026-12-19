@@ -31,3 +31,10 @@ results/screenshots/*
 *.db
 *.sqlite3
 .DS_Store
+
+.venv
+eval_run.log
+auto_finalize.log
+run_clean_eval.sh
+paper/arxiv_bundle/
+paper/*.zip

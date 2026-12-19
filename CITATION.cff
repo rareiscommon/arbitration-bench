@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Disagreement-Routed Multi-Critic LLM Arbitration: Calibration, Adversarial Robustness, and Cost-Accuracy Trade-offs"
+message: "If you use this software or benchmark, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Ali
+    given-names: Khaled Hussein Osman
+    email: khalidhusseinali7@gmail.com
+repository-code: "https://github.com"
+license: MIT
+date-released: 2026-12-19
