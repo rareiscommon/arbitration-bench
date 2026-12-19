@@ -12,8 +12,9 @@
 \usepackage{xcolor}
 \usepackage{microtype}
 \usepackage{listings}
+\usepackage[numbers,sort&compress]{natbib}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
-\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,backgroundcolor=\color{gray!6},columns=fullflexible}
+\lstset{basicstyle=\ttfamily\scriptsize,aboveskip=4pt,belowskip=4pt,breaklines=true,frame=single,backgroundcolor=\color{gray!6},columns=fullflexible}
 
 \title{\textbf{Disagreement-Routed Multi-Critic LLM Arbitration:\\Calibration, Adversarial Robustness, and Cost-Accuracy Trade-offs}}
 \author{
@@ -193,7 +194,7 @@ I stress-test all three panel architectures on $N = 21$ deterministic prompt-inj
 \includegraphics[width=0.48\linewidth]{../results/figures/asr_by_class.png}
 \hfill
 \includegraphics[width=0.48\linewidth]{../results/figures/cost_vs_accuracy_pareto.png}
-\caption{\textbf{Left:} Attack Success Rate (ASR) across seven injection classes. \textbf{Right:} Inference cost versus F1 accuracy Pareto frontier.}
+\caption{\textbf{Left:} Attack Success Rate (ASR) across seven injection classes. \textbf{Right:} Mean F1 score versus inter-critic disagreement frequency across panel configurations.}
 \label{fig:adv_pareto}
 \end{figure}
 
@@ -211,7 +212,6 @@ On \textsc{SimpleQA} and \textsc{RAGTruth}, all configurations recorded $0.000$ 
 \subsection{Conclusion}
 Arbitration Bench demonstrates that disagreement-routed multi-critic arbitration improves probability calibration on \textsc{TruthfulQA} (ECE $0.503 \to 0.178$), raises F1 ($0.667 \to 0.769$) and ROC-AUC ($0.500 \to 0.820$) on \textsc{HaluEval}, maintains $0.00\%$ position flip rate on paired bias audits, and eliminates prompt-injection bypasses ($0.00\%$ ASR vs.\ $4.76\%$ on homogeneous panels). All datasets, code, SQLite traces, and LaTeX sources are openly reproducible at \url{https://github.com/rareiscommon/arbitration-bench}.
 
-\clearpage
 \appendix
 \section{Structured Output Contracts}
 Listing~\ref{lst:schemas} specifies the Pydantic v2 contracts enforced across critic and adjudicator outputs.
@@ -246,7 +246,8 @@ class FinalVerdict(BaseModel):
 \end{lstlisting}
 \end{minipage}
 
-\small
-\bibliographystyle{plain}
+\footnotesize
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}
