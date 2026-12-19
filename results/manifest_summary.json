@@ -10,15 +10,19 @@
   ],
   "6. Human Validation": [],
   "7. Bias Analysis": [
+    "results/bias/bias-6db32402.md",
     "results/bias/bias-d45afbd7.md"
   ],
   "8. Calibration Analysis": [
     "results/figures/calibration_curve.png"
   ],
   "9. Extended Ablations": [],
-  "10. Error Analysis": [],
+  "10. Error Analysis": [
+    "docs/error_analysis.md"
+  ],
   "11. Adversarial Robustness": [
-    "results/adversarial/adv-3b6e0b59.md"
+    "results/adversarial/adv-3b6e0b59.md",
+    "results/adversarial/adv-97d5b33b.md"
   ],
   "12. Cost-Accuracy Trade-off": [
     "results/figures/cost_vs_accuracy_pareto.png"
