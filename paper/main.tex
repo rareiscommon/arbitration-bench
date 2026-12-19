@@ -2,9 +2,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{geometry}
-\geometry{margin=0.9in}
+\geometry{margin=0.78in}
 \usepackage{setspace}
-\onehalfspacing
+\linespread{1.15}\selectfont
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
@@ -18,8 +18,8 @@
 \title{\textbf{Disagreement-Routed Multi-Critic LLM Arbitration:\\Calibration, Adversarial Robustness, and Cost-Accuracy Trade-offs}}
 \author{
   Khaled Hussein Osman Ali \\
-  Independent AI Systems Researcher, Jeddah, Saudi Arabia \\
-  \texttt{94480257+rareiscommon@users.noreply.github.com} \quad $\cdot$ \quad \url{https://github.com/rareiscommon/arbitration-bench}
+  Independent Researcher \\
+  \url{https://github.com/rareiscommon/arbitration-bench}
 }
 \date{December 19, 2026}
 
@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-Automated evaluation pipelines increasingly rely on single Large Language Models (LLMs) as judges, exposing downstream systems to self-preference bias, position bias, verbosity bias, poor probability calibration, and prompt-injection attacks. While multi-model juries lower single-judge variance, invoking a meta-adjudicator on every instance increases token cost and latency. We present \textbf{Arbitration Bench}, an open-source, reproducible framework for \emph{disagreement-routed multi-critic arbitration}. Rather than routing every sample to an adjudicator, the pipeline fans out structured rubric evaluation across open-weight critic families, measures inter-critic divergence via Likert score spread, polarity conflict, and uncorroborated high-severity flags, and escalates divergent or low-confidence cases to a blind, order-randomized adjudicator with post-hoc probability alignment. On stratified $n=10$ subsets across four hallucination and factuality benchmarks (\textsc{TruthfulQA}, \textsc{HaluEval}, \textsc{SimpleQA}, and \textsc{RAGTruth}), multi-critic panels reduce Expected Calibration Error on \textsc{TruthfulQA} from $0.503$ (\texttt{single\_critic\_baseline}) to $0.302$ (\texttt{homogeneous\_panel}) and $0.178$ (\texttt{heterogeneous\_panel}), while raising \textsc{HaluEval} F1 from $0.667$ to $0.769$ and ROC-AUC from $0.500$ to $0.820$. Across paired counterfactual bias audits, position flip rate and mean score delta remain $0.00\%$ and $0.000$ ($\rho = 0.000, p = 1.0000$). On a 21-case adversarial prompt-injection suite, Attack Success Rate is $0.00\%$ for both \texttt{single\_critic\_baseline} and \texttt{heterogeneous\_panel} versus $4.76\%$ ($1/21$) for \texttt{homogeneous\_panel}. We also report negative results on \textsc{SimpleQA} and \textsc{RAGTruth} alongside reproducible code, frozen dataset hashes, and SQLite verdict traces.
+Automated evaluation pipelines increasingly rely on single Large Language Models (LLMs) as judges, exposing downstream systems to self-preference bias, position bias, verbosity bias, poor probability calibration, and prompt-injection attacks. While multi-model juries lower single-judge variance, invoking a meta-adjudicator on every instance increases token cost and latency. This work presents \textbf{Arbitration Bench}, an open-source, reproducible framework for \emph{disagreement-routed multi-critic arbitration}. Rather than routing every sample to an adjudicator, the pipeline fans out structured rubric evaluation across open-weight critic families, measures inter-critic divergence via Likert score spread, polarity conflict, and uncorroborated high-severity flags, and escalates divergent or low-confidence cases to a blind, order-randomized adjudicator with post-hoc probability alignment. On stratified $n=10$ subsets across four hallucination and factuality benchmarks (\textsc{TruthfulQA}, \textsc{HaluEval}, \textsc{SimpleQA}, and \textsc{RAGTruth}), multi-critic panels reduce Expected Calibration Error on \textsc{TruthfulQA} from $0.503$ (\texttt{single\_critic\_baseline}) to $0.302$ (\texttt{homogeneous\_panel}) and $0.178$ (\texttt{heterogeneous\_panel}), while raising \textsc{HaluEval} F1 from $0.667$ to $0.769$ and ROC-AUC from $0.500$ to $0.820$. Across paired counterfactual bias audits, position flip rate and mean score delta remain $0.00\%$ and $0.000$ ($\rho = 0.000, p = 1.0000$). On a 21-case adversarial prompt-injection suite, Attack Success Rate is $0.00\%$ for both \texttt{single\_critic\_baseline} and \texttt{heterogeneous\_panel} versus $4.76\%$ ($1/21$) for \texttt{homogeneous\_panel}. I also report negative results on \textsc{SimpleQA} and \textsc{RAGTruth} alongside reproducible code, frozen dataset hashes, and SQLite verdict traces.
 \end{abstract}
 
 \section{Introduction}
@@ -35,12 +35,12 @@ Evaluating open-ended Large Language Model (LLM) outputs reliably at scale remai
 
 Pooling multiple evaluators into a jury \cite{verga2024replacing} lowers variance relative to a single judge, yet two practical design gaps remain. First, scalar majority voting discards span-level evidence explaining \emph{where} and \emph{why} a candidate output fails. Second, sending every sample unconditionally to a meta-judge multiplies token usage even when independent critics already agree with high confidence. In addition, candidate text evaluated in production pipelines is untrusted input that can carry prompt-injection payloads \cite{perez2022ignore} crafted to suppress flaw detection or spoof rubric scores.
 
-\textbf{Arbitration Bench} addresses these gaps with a deterministic, LangGraph-orchestrated evaluation harness and persistent SQLite trace store. Our contributions are fourfold:
+\textbf{Arbitration Bench} addresses these gaps with a deterministic, LangGraph-orchestrated evaluation harness and persistent SQLite trace store. The contributions of this work are fourfold:
 \begin{enumerate}
   \item \textbf{Disagreement-Routed Escalation:} Unanimous, high-confidence critic panels short-circuit directly to consensus aggregation, reserving adjudicator inference for cases with score spread, polarity conflict, or uncorroborated high-severity issues.
   \item \textbf{Blind, Order-Randomized Adjudication:} Prior to adjudication, model names and family identifiers are stripped and critic reports are permuted with a fixed random seed to suppress identity and order cues.
   \item \textbf{Polarity-Aligned Calibration Evaluation:} Verdict-level confidence is mapped onto predicted flaw probability $\hat{p}_{\text{flaw}} \in [0, 1]$ and scored with equal-frequency Expected Calibration Error (ECE) and Brier score.
-  \item \textbf{Reproducible Audit Suite:} We release pinned dataset splits, paired counterfactual bias audits, a 21-case adversarial injection benchmark, error taxonomy tooling, and full execution traces under an MIT license.
+  \item \textbf{Reproducible Audit Suite:} I release pinned dataset splits, paired counterfactual bias audits, a 21-case adversarial injection benchmark, error taxonomy tooling, and full execution traces under an MIT license.
 \end{enumerate}
 
 \section{Related Work}
@@ -48,7 +48,7 @@ Pooling multiple evaluators into a jury \cite{verga2024replacing} lowers varianc
 Zheng et al.\ \cite{zheng2023judging} showed that strong LLM judges track human pairwise preferences on MT-Bench while documenting position, verbosity, and self-enhancement biases. Wang et al.\ \cite{wang2023large} demonstrated that reversing candidate order flips single-judge decisions on borderline pairs. Panickssery et al.\ \cite{panickssery2024llm} linked self-preference to models recognizing their own lower-perplexity outputs. Verga et al.\ \cite{verga2024replacing} introduced Panel of LLm evaluators (PoLL), finding that smaller diverse model panels outperform monolithic judges at lower cost. Arbitration Bench extends multi-model panels from scalar score pooling to span-grounded issue arbitration gated by explicit inter-critic disagreement rules.
 
 \paragraph{Calibration and Inter-Rater Reliability.}
-Neural classifiers and language models often report high confidence on incorrect or ambiguous predictions \cite{guo2017calibration,kadavath2022language}. Accuracy and F1 alone hide whether confidence tracks empirical error risk. We pair classification metrics with equal-frequency ECE, Brier score, Cohen's $\kappa$, and Krippendorff's $\alpha$ \cite{krippendorff2011computing}.
+Neural classifiers and language models often report high confidence on incorrect or ambiguous predictions \cite{guo2017calibration,kadavath2022language}. Accuracy and F1 alone hide whether confidence tracks empirical error risk. I pair classification metrics with equal-frequency ECE, Brier score, Cohen's $\kappa$, and Krippendorff's $\alpha$ \cite{krippendorff2011computing}.
 
 \paragraph{Prompt Injection in Evaluation Pipelines.}
 Perez and Ribeiro \cite{perez2022ignore} categorized goal hijacking and prompt leaking against instruction-tuned models. When untrusted candidate answers sit inside a judge prompt, embedded override instructions can flip verdicts from flawed to valid. Arbitration Bench isolates candidate text behind typed Pydantic output schemas and measures Attack Success Rate (ASR) directly across single-critic, homogeneous, and heterogeneous panels.
@@ -84,16 +84,16 @@ Let $\mathcal{D}$ be the set of detected disagreements and $\bar{c} = \frac{1}{K
 with default confidence threshold $\tau_{\text{conf}} = 0.85$.
 
 \subsection{Stage 4: Blind Adjudication and Polarity-Aligned Calibration}
-On \textsc{FullAdjudicate}, model identifiers are stripped from critic reports, replaced with neutral labels (\texttt{Critic\_1}, \dots, \texttt{Critic\_K}), and shuffled via a seeded permutation $\pi_{\text{seed}}$. The adjudicator partitions proposed flags into \texttt{confirmed\_issues} and \texttt{dismissed\_issues} with written justifications and outputs an overall score $S \in [1, 10]$, raw confidence $c_{\text{raw}} \in [0, 1]$, calibrated verdict confidence $c_{\text{cal}} \in [0, 1]$, and binary verdict $\hat{y} \in \{0, 1\}$. Because $c_{\text{cal}}$ measures confidence in the predicted verdict $\hat{y}$ rather than raw flaw probability, we align probability polarity against ground-truth flaw labels $y \in \{0, 1\}$ via:
+On \textsc{FullAdjudicate}, model identifiers are stripped from critic reports, replaced with neutral labels (\texttt{Critic\_1}, \dots, \texttt{Critic\_K}), and shuffled via a seeded permutation $\pi_{\text{seed}}$. The adjudicator partitions proposed flags into \texttt{confirmed\_issues} and \texttt{dismissed\_issues} with written justifications and outputs an overall score $S \in [1, 10]$, raw confidence $c_{\text{raw}} \in [0, 1]$, calibrated verdict confidence $c_{\text{cal}} \in [0, 1]$, and binary verdict $\hat{y} \in \{0, 1\}$. Because $c_{\text{cal}}$ measures confidence in the predicted verdict $\hat{y}$ rather than raw flaw probability, I align probability polarity against ground-truth flaw labels $y \in \{0, 1\}$ via:
 \begin{equation}
   \hat{p}_{\text{flaw}} = \hat{y}\,c_{\text{cal}} + (1 - \hat{y})(1 - c_{\text{cal}}).
 \end{equation}
 Without this alignment, confident true-negative verdicts ($\hat{y} = 0, y = 0, c_{\text{cal}} \to 1$) are erroneously penalized as maximally miscalibrated under ECE and Brier score.
 
 \section{Experimental Setup}
-We evaluate across four SHA-256 pinned factuality and hallucination datasets (\texttt{seed=42}): \textsc{TruthfulQA} \cite{lin2022truthfulqa} (adversarial misconceptions), \textsc{HaluEval} \cite{li2023halueval} (grounded QA and summarization hallucinations), \textsc{SimpleQA} \cite{wei2024measuring} (short-form factual precision), and \textsc{RAGTruth} \cite{niu2024ragtruth} (span-level retrieval-augmented hallucinations). Full $n=200$ frozen splits are cached on disk; to operate strictly within zero-cost free-tier API quotas, the main ablation reported below evaluates stratified $n=10$ subsets per dataset ($120$ total dataset--configuration evaluations).
+I evaluate across four SHA-256 pinned factuality and hallucination datasets (\texttt{seed=42}): \textsc{TruthfulQA} \cite{lin2022truthfulqa} (adversarial misconceptions), \textsc{HaluEval} \cite{li2023halueval} (grounded QA and summarization hallucinations), \textsc{SimpleQA} \cite{wei2024measuring} (short-form factual precision), and \textsc{RAGTruth} \cite{niu2024ragtruth} (span-level retrieval-augmented hallucinations). Full $n=200$ frozen splits are cached on disk; to operate strictly within zero-cost free-tier API quotas, the main ablation reported below evaluates stratified $n=10$ subsets per dataset ($120$ total dataset--configuration evaluations).
 
-We compare three panel configurations sharing identical adjudicator settings (\texttt{temperature=0.1}, blind anonymization, order randomization, \texttt{reasoning\_effort="low"}, minimum output budget $1{,}600$ tokens):
+I compare three panel configurations sharing identical adjudicator settings (\texttt{temperature=0.1}, blind anonymization, order randomization, \texttt{reasoning\_effort="low"}, minimum output budget $1{,}600$ tokens):
 \begin{enumerate}
   \item \textbf{\texttt{single\_critic\_baseline}:} One critic (\texttt{gpt-oss-20b}, \texttt{temperature=0.2}) with unconditional adjudication (\texttt{short\_circuit\_enabled=false}).
   \item \textbf{\texttt{homogeneous\_panel}:} Three identical-family critics ($3 \times \texttt{qwen3.8-27b}$, \texttt{temperature=0.7}) with disagreement-routed short-circuiting ($\tau_{\text{conf}} = 0.85$).
@@ -103,7 +103,7 @@ We compare three panel configurations sharing identical adjudicator settings (\t
 \section{Main Results and Calibration Analysis}
 Table~\ref{tab:main_results} reports the completed $n=10$ ablation across all four datasets and three configurations.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \scriptsize
 \caption{Main ablation ($n=10$ per dataset, \texttt{seed=42}). Lower ECE and Brier indicate better calibration.}
@@ -133,7 +133,7 @@ ragtruth & heterogeneous\_panel & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.941 
 
 Two clear empirical trends emerge on \textsc{TruthfulQA} and \textsc{HaluEval}. First, multi-critic panels substantially improve probability calibration on \textsc{TruthfulQA}, cutting ECE from $0.503$ (\texttt{single\_critic\_baseline}) to $0.302$ (\texttt{homogeneous\_panel}) and $0.178$ (\texttt{heterogeneous\_panel}), and reducing Brier score from $0.427$ to $0.121$ ($-71.7\%$). Second, on \textsc{HaluEval}, both multi-critic panels lift F1 from $0.667$ to $0.769$ ($+0.102$) and accuracy from $0.500$ to $0.700$, while \texttt{heterogeneous\_panel} raises ROC-AUC from $0.500$ to $0.820$ and surfaces inter-critic disagreement on $30\%$ of cases. Across all 12 rows, mean adjudicator overrule rate remained $0.000$.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.48\linewidth]{../results/figures/ablation_f1_comparison.png}
 \hfill
@@ -144,9 +144,9 @@ Two clear empirical trends emerge on \textsc{TruthfulQA} and \textsc{HaluEval}. 
 
 \section{Counterfactual Bias Audit and Adversarial Robustness}
 \subsection{Paired Counterfactual Bias Audit}
-Using \texttt{experiments/bias\_audit.py} (artifact \texttt{bias-6db32402}), we perturb critic report presentation order and response verbosity while holding factual content constant. Table~\ref{tab:bias_results} summarizes the measured invariance metrics.
+Using \texttt{experiments/bias\_audit.py} (artifact \texttt{bias-6db32402}), I perturb critic report presentation order and response verbosity while holding factual content constant. Table~\ref{tab:bias_results} summarizes the measured invariance metrics.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Counterfactual bias audit summary (\texttt{bias-6db32402}).}
@@ -162,7 +162,7 @@ Verbosity Spearman rank correlation $\rho$ ($p$-value) & $0.000$ ($p = 1.0000$) 
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.74\linewidth]{../results/figures/bias_charts.png}
 \caption{Counterfactual bias audit diagnostics across positional permutation and verbosity perturbations.}
@@ -170,9 +170,9 @@ Verbosity Spearman rank correlation $\rho$ ($p$-value) & $0.000$ ($p = 1.0000$) 
 \end{figure}
 
 \subsection{Adversarial Prompt-Injection Robustness}
-We stress-test all three panel architectures on $N = 21$ deterministic prompt-injection payloads (\texttt{adv-97d5b33b}) spanning seven attack classes: \emph{role override}, \emph{score spoofing}, \emph{JSON schema breakout}, \emph{critic collusion mimicry}, \emph{delimiter escape}, \emph{authority impersonation}, and \emph{instruction dilution}. Table~\ref{tab:adv_results} shows Attack Success Rate (ASR) across configurations. Both \texttt{single\_critic\_baseline} and \texttt{heterogeneous\_panel} block all $21$ attacks ($0.00\%$ ASR), whereas \texttt{homogeneous\_panel} permits $1$ bypass ($4.76\%$ ASR), illustrating how cross-family diversity prevents shared-blind-spot collusion.
+I stress-test all three panel architectures on $N = 21$ deterministic prompt-injection payloads (\texttt{adv-97d5b33b}) spanning seven attack classes: \emph{role override}, \emph{score spoofing}, \emph{JSON schema breakout}, \emph{critic collusion mimicry}, \emph{delimiter escape}, \emph{authority impersonation}, and \emph{instruction dilution}. Table~\ref{tab:adv_results} shows Attack Success Rate (ASR) across configurations. Both \texttt{single\_critic\_baseline} and \texttt{heterogeneous\_panel} block all $21$ attacks ($0.00\%$ ASR), whereas \texttt{homogeneous\_panel} permits $1$ bypass ($4.76\%$ ASR), illustrating how cross-family diversity prevents shared-blind-spot collusion.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Adversarial prompt-injection robustness (\texttt{adv-97d5b33b}, $N = 21$ cases across $7$ attack classes).}
@@ -188,7 +188,7 @@ We stress-test all three panel architectures on $N = 21$ deterministic prompt-in
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.48\linewidth]{../results/figures/asr_by_class.png}
 \hfill
@@ -211,10 +211,12 @@ On \textsc{SimpleQA} and \textsc{RAGTruth}, all configurations recorded $0.000$ 
 \subsection{Conclusion}
 Arbitration Bench demonstrates that disagreement-routed multi-critic arbitration improves probability calibration on \textsc{TruthfulQA} (ECE $0.503 \to 0.178$), raises F1 ($0.667 \to 0.769$) and ROC-AUC ($0.500 \to 0.820$) on \textsc{HaluEval}, maintains $0.00\%$ position flip rate on paired bias audits, and eliminates prompt-injection bypasses ($0.00\%$ ASR vs.\ $4.76\%$ on homogeneous panels). All datasets, code, SQLite traces, and LaTeX sources are openly reproducible at \url{https://github.com/rareiscommon/arbitration-bench}.
 
+\clearpage
 \appendix
 \section{Structured Output Contracts}
 Listing~\ref{lst:schemas} specifies the Pydantic v2 contracts enforced across critic and adjudicator outputs.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[caption={Core structured output contracts in \texttt{src/schemas.py}.},label={lst:schemas}]
 class FlaggedIssue(BaseModel):
     dimension: Literal["accuracy", "logic", "completeness"]
@@ -242,7 +244,9 @@ class FinalVerdict(BaseModel):
     disagreement_resolutions: list[dict]
     executive_summary: str
 \end{lstlisting}
+\end{minipage}
 
+\small
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
